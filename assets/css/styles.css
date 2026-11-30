@@ -20,7 +20,7 @@
   --brand-facebook: #1877f2;
   --brand-youtube: #ff0000;
   --brand-tiktok: #000000;
-  --altura-menu: 135px;
+  --altura-menu: 128px;
 }
 
 html {
@@ -118,7 +118,7 @@ body {
 .contenedor-navegacion {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 1.2rem 4%;
+  padding: 0.8rem 4% 1.2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -498,10 +498,10 @@ body {
   width: 100%;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   text-align: center;
-  margin-top: var(--altura-menu);
+  margin-top: 90px;
   background:
     radial-gradient(circle at 50% 0%, rgba(111, 56, 245, 0.16), transparent 55%),
     #0b1220;
@@ -534,6 +534,7 @@ body {
 .hero-bloque-texto {
   z-index: 20;
   position: relative;
+  margin-top: 90px;
   padding: 0 20px;
   max-width: 1000px;
 }
@@ -542,13 +543,14 @@ body {
   font-size: clamp(2.2rem, 5vw, 4.2rem);
   font-family: var(--fuente);
   line-height: 1.05;
+  margin-top: 0.6rem;
   margin-bottom: 1.5rem;
   font-weight: 800;
 }
 
 .hero-texto {
   max-width: 720px;
-  margin: 0 auto 2rem;
+  margin: 0.8rem auto 2.5rem;
   color: var(--texto-secundario);
   font-size: clamp(1rem, 2vw, 1.2rem);
 }
@@ -1395,7 +1397,7 @@ body {
   }
 
   .contenedor-navegacion {
-    padding: 1rem 5%;
+    padding: 0.8rem 5%;
   }
 
   .logo-marca {
@@ -1467,6 +1469,10 @@ main p[class] {
   color: var(--texto-secundario);
   background: none;
   -webkit-text-fill-color: currentColor;
+}
+
+main p + p {
+  margin-top: 1.2rem;
 }
 
 .hero-bloque-texto .hero-texto {
@@ -1981,7 +1987,7 @@ body.pagina-interna main p {
 
 @media (max-width: 480px) {
   .menu-principal .contenedor-navegacion {
-    padding: 0.8rem 4%;
+    padding: 0.6rem 4% 0.8rem;
   }
 
   .menu-principal .lista-enlaces {
