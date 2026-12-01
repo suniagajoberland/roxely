@@ -466,24 +466,34 @@ body {
   font-size: 0.9rem;
 }
 
-.datos-contacto .dato-whatsapp span {
+.datos-contacto .dato-whatsapp span,
+.datos-contacto .dato-contacto {
   color: var(--texto-principal);
   font-weight: 600;
 }
 
-.dato-horario {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.datos-contacto .dato-whatsapp,
+.datos-contacto .dato-contacto {
+  font-size: 0.95rem;
+}
+
+.datos-contacto .dato-whatsapp i,
+.datos-contacto .dato-contacto i {
+  font-size: 1.05rem;
 }
 
 @media (max-width: 768px) {
   .datos-contacto {
     flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    padding: 0.6rem 5%;
-    font-size: 0.72rem;
+    gap: 0.5rem 1.2rem;
+    padding: 0.65rem 5%;
+    font-size: 0.82rem;
     white-space: normal;
+  }
+
+  .datos-contacto .dato-whatsapp,
+  .datos-contacto .dato-contacto {
+    font-size: 0.88rem;
   }
 }
 
