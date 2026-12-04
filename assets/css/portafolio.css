@@ -1,0 +1,181 @@
+/* ==========================================================================
+   PORTAFOLIO UNIFICADO (Redes Sociales + Corporativo)
+   ========================================================================== */
+
+.portafolio-container {
+  padding: 170px 20px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header-portafolio {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.header-portafolio p {
+  max-width: 760px;
+  margin: 20px auto 0;
+  color: var(--texto-secundario);
+  line-height: 1.7;
+}
+
+/* --- FILTROS DE CATEGORÍA --- */
+.portafolio-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 20px;
+}
+
+.filtro-btn {
+  padding: 0.65rem 1.5rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--color-fondo-tarjeta);
+  color: var(--texto-secundario);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filtro-btn:hover {
+  color: #fff;
+  border-color: var(--color-cian);
+}
+
+.filtro-btn.is-active {
+  background: var(--degradado-marca);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* --- GRID DE VIDEOS --- */
+.grid-portafolio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.video-item {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--color-fondo-tarjeta);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.video-item video {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+.video-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(34, 211, 238, 0.2);
+  border-color: var(--color-cian);
+}
+
+.video-item[style*="display: none"] {
+  pointer-events: none;
+}
+
+/* --- ETIQUETA DE CATEGORÍA --- */
+.video-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 6;
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+/* --- OVERLAY DE PLAY --- */
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.play-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 1.4rem;
+  backdrop-filter: blur(4px);
+  transition: transform 0.3s ease;
+}
+
+.video-item:hover .play-icon {
+  transform: scale(1.08);
+}
+
+.video-playing .play-overlay {
+  opacity: 0;
+}
+
+/* --- ÍTEMS ACTIVOS DEL MENÚ --- */
+.menu-portafolio li a.active {
+  color: var(--color-cian) !important;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .grid-portafolio {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .portafolio-container {
+    padding-top: 165px;
+  }
+
+  .header-portafolio {
+    margin-bottom: 36px;
+  }
+
+  .grid-portafolio {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .video-item video {
+    height: 400px;
+  }
+
+  .filtro-btn {
+    padding: 0.55rem 1.2rem;
+    font-size: 0.88rem;
+  }
+}

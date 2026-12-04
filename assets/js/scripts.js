@@ -341,7 +341,7 @@ function configurarFormularioCotizacion() {
       mensaje,
     ].join("\n");
 
-    const mailto = `mailto:Rroman@uppercreators.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    const mailto = `mailto:contacto@uppercreators.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
 
     estado.textContent =
       "Datos válidos. Se abrió tu correo para enviar la cotización.";
@@ -634,6 +634,70 @@ document.addEventListener("DOMContentLoaded", () => {
             setActiveCard(cards[nextIndex]);
         });
     };
+
+    const configurarSubmenus = () => {
+        const items = document.querySelectorAll(".has-dropdown");
+        if (!items.length) return;
+
+        const cerrarTodos = () => {
+            items.forEach((item) => {
+                item.classList.remove("is-open", "submenu-cerrado");
+                const enlace = item.querySelector(":scope > a");
+                if (enlace) enlace.setAttribute("aria-expanded", "false");
+            });
+        };
+
+        items.forEach((item) => {
+            const enlace = item.querySelector(":scope > a");
+            if (!enlace) return;
+
+            enlace.addEventListener("click", (event) => {
+                if (!window.matchMedia("(max-width: 768px)").matches) return;
+                event.preventDefault();
+                const abierto = !item.classList.contains("is-open");
+                items.forEach((otro) => {
+                    if (otro === item) return;
+                    otro.classList.remove("is-open");
+                    const otroEnlace = otro.querySelector(":scope > a");
+                    if (otroEnlace) otroEnlace.setAttribute("aria-expanded", "false");
+                });
+                item.classList.remove("submenu-cerrado");
+                item.classList.toggle("is-open", abierto);
+                enlace.setAttribute("aria-expanded", abierto ? "true" : "false");
+            });
+
+            const submenu = item.querySelector("ul");
+            if (submenu) {
+                submenu.addEventListener("click", (event) => {
+                    const link = event.target.closest("a");
+                    if (!link) return;
+                    cerrarTodos();
+                    link.blur();
+                    item.classList.add("submenu-cerrado");
+                });
+            }
+
+            item.addEventListener("mouseleave", () => {
+                item.classList.remove("submenu-cerrado");
+            });
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!event.target.closest(".has-dropdown")) {
+                cerrarTodos();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") cerrarTodos();
+        });
+
+        window.addEventListener("resize", () => {
+            if (!window.matchMedia("(max-width: 768px)").matches) cerrarTodos();
+        });
+    };
+
+    configurarSubmenus();
 
     configurarHeaderGalería();
 

@@ -339,3 +339,12 @@
     padding: 34px 18px;
   }
 }
+
+.lista-faq.faq-pagina {
+  margin-top: 0;
+}
+
+.cabecera-interno > div:only-child h1,
+.cabecera-interno > div:only-child h2 {
+  text-align: center;
+}
