@@ -2151,12 +2151,24 @@ body.pagina-interna main p {
     padding: 10px 5% 16px;
   }
 
+  /* En móvil solo la clase .is-open controla la visibilidad, para que
+     el toque permita abrir Y cerrar el desplegable (hover/focus ya no
+     mantienen el submenú abierto). */
   .nav-servicios:hover .submenu-servicios,
   .nav-servicios:focus-within .submenu-servicios,
-  .nav-servicios.is-open .submenu-servicios,
   .nav-portafolio:hover .submenu-portafolio,
-  .nav-portafolio:focus-within .submenu-portafolio,
+  .nav-portafolio:focus-within .submenu-portafolio {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px);
+  }
+
+  .nav-servicios.is-open .submenu-servicios,
   .nav-portafolio.is-open .submenu-portafolio {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
   }
 
